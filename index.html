@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>PROTOCOL</title>
+
+<style>
+    body {
+        background: #000;
+        color: #fff;
+        font-family: monospace;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding-top: 80px;
+        text-align: center;
+    }
+
+    .title {
+        font-size: 56px;
+        margin-bottom: 40px;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    .paragraph {
+        max-width: 750px;
+        margin-bottom: 60px;
+    }
+
+    .line {
+        font-size: 26px;
+        line-height: 1.9;
+        margin-bottom: 14px;
+
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(6px);
+        transition: opacity 1.3s ease, filter 1.3s ease, transform 1.3s ease;
+    }
+
+    .line.show {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+    }
+
+    .button {
+        margin-top: 50px;
+        padding: 16px 32px;
+        background: #fff;
+        color: #000;
+        border: none;
+        cursor: pointer;
+        font-size: 20px;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 class="title">היי בייב</h1>
+
+<div id="text"></div>
+
+<button id="btn" class="button">
+    המשך להקלטה
+</button>
+
+<script>
+const paragraphs = [
+[
+",המתנה הראשונה כבר בחזקתך",
+".אינך יודעת היכן או איך",
+",מקווה שהרמז הבא ישפוך מעט אור",
+".השתמשי במקום שנסתם בו החור"
+],
+[
+",המשיכי הלאה רק אם את מוכנה",
+".שקט, הקשבה, לך יהיו לעזרה",
+",בין המילים אולי לך יתגלה",
+".סופה של הדרך, שלך אני מתווה"
+]
+];
+
+const container = document.getElementById("text");
+
+function showParagraph(pIndex) {
+    if (pIndex >= paragraphs.length) {
+        document.getElementById("btn").style.opacity = 1;
+        return;
+    }
+
+    const block = document.createElement("div");
+    block.className = "paragraph";
+    container.appendChild(block);
+
+    const lines = paragraphs[pIndex];
+
+    function showLine(i) {
+        if (i >= lines.length) return;
+
+        const div = document.createElement("div");
+        div.className = "line";
+        div.textContent = lines[i];
+        block.appendChild(div);
+
+        setTimeout(() => div.classList.add("show"), 200);
+
+        setTimeout(() => showLine(i + 1), 2400); // קצת יותר איטי, נקי
+    }
+
+    showLine(0);
+
+    setTimeout(() => showParagraph(pIndex + 1), 9700);
+}
+
+/* התחלה */
+setTimeout(() => showParagraph(0), 2000);
+
+/* כפתור */
+document.getElementById("btn").onclick = () => {
+    window.location.href =
+    "https://drive.google.com/file/d/1bAcghoC_DQKkouh2EH9X-M8NwUVkIX-B/view?usp=sharing";
+};
+</script>
+
+</body>
+</html>
